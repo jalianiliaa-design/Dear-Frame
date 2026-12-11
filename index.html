@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dear Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7e6e1;--surface:#fbf3ea;--ink:#4a100e;--muted:#8a5b55;--line:#ebcfc8;--accent:#8e2420}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",sans-serif}
+    button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer}
+    :focus-visible{outline:3px solid #c8a090;outline-offset:2px}.wrap{max-width:1480px;margin:auto;padding-inline:16px}
+    header{position:sticky;top:0;z-index:20;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+    .top{display:flex;align-items:center;gap:12px}.brand{font:800 25px "Fraunces",serif;white-space:nowrap}.search{margin:auto;height:42px;max-width:520px;flex:1;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 15px}.search input{width:100%;border:0;outline:0;background:transparent}
+    .edit-btn,.btn{border:1px solid var(--accent);border-radius:999px;padding:10px 18px;background:var(--accent);color:white;font-weight:700;text-decoration:none}.edit-btn{padding:8px 16px}.btn.ghost{background:transparent;color:var(--ink)}
+    .hero{margin-top:8px;border-radius:30px;min-height:300px;padding:clamp(24px,5vw,60px);display:flex;align-items:center;background:linear-gradient(135deg,#f0d0c9,#f8e2d6)}.hero-copy{max-width:680px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}.hero h1{font:800 clamp(52px,10vw,112px)/.88 "Fraunces",serif;margin:10px 0 18px;letter-spacing:-.04em}.hero p{margin:8px 0}.tagline{font-size:20px;font-weight:700}.bio{color:var(--muted)}
+    .chips{display:flex;gap:8px;overflow:auto;padding:20px 0 6px}.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px}.chip.active{background:var(--accent);color:white;border-color:var(--accent)}
+    .grid{columns:2;column-gap:12px;padding:14px 0 80px}.card{break-inside:avoid;margin:0 0 18px}.card button{display:block;width:100%;border:0;padding:0;background:none;text-align:left;color:inherit}.thumb{display:block;overflow:hidden;border-radius:18px;background:#f0d0c9}.thumb img{display:block;width:100%;height:auto}.cap{display:flex;justify-content:space-between;gap:8px;padding:9px 4px}.title{font-weight:700}.price{color:var(--accent);font-weight:700;white-space:nowrap}
+    .empty{columns:initial;padding:50px;text-align:center;color:var(--muted)}
+    dialog{border:0;border-radius:26px;padding:0;width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--ink);box-shadow:0 30px 80px #20070566}dialog::backdrop{background:#2b0f0d99;backdrop-filter:blur(4px)}
+    .viewer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)}.v-photo{display:grid;place-items:center;min-height:420px;padding:20px;background:#f0d0c9}.v-photo img{display:block;max-width:100%;max-height:72dvh;border-radius:14px}.v-info{padding:40px;display:flex;flex-direction:column;gap:14px}.v-info h2{font:800 42px/1.05 "Fraunces",serif;margin:0}.v-price{font-size:24px;color:var(--accent);font-weight:700}.v-desc{white-space:pre-line;color:var(--muted)}.close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:42px;height:42px;background:white}.actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+    .admin{max-width:650px;margin:auto}.form{padding:24px}.form h2{font:800 32px "Fraunces",serif;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px}.field textarea{min-height:110px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.danger{border-color:#b3261e;color:#b3261e}.preview{width:140px;height:140px;object-fit:cover;border-radius:14px;background:#eee}
+    .admin-bar{position:fixed;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 12px 40px #4a100e33}.hide{display:none!important}
+    footer{text-align:center;color:var(--muted);padding:20px 16px 90px;font-size:14px}
+    @media(min-width:640px){.grid{columns:3}}@media(min-width:960px){.grid{columns:4}}@media(min-width:1280px){.grid{columns:5}}
+    @media(max-width:760px){.brand{font-size:20px}.hero{min-height:260px}.viewer{grid-template-columns:1fr}.v-photo{min-height:280px}.v-photo img{max-height:58dvh}.v-info{padding:22px}.row{grid-template-columns:1fr}.close{position:fixed}.admin-bar{max-width:calc(100vw - 24px)}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><div class="brand" id="brand">Dear Frame</div><label class="search"><input id="search" type="search" placeholder="Cari desain..." aria-label="Cari desain"></label><button class="edit-btn" id="editToggle" type="button">Edit</button></div></header>
+  <main id="main"></main>
+  <footer id="footer"></footer>
+  <dialog id="viewer"><button class="close" id="viewerClose" aria-label="Tutup">✕</button><div class="viewer" id="viewerContent"></div></dialog>
+  <dialog id="editor" class="admin"><form class="form" id="itemForm">
+    <h2 id="editorTitle">Edit desain</h2><img class="preview" id="preview" alt="">
+    <div class="field"><label for="photo">Foto desain</label><input id="photo" type="file" accept="image/*"></div>
+    <div class="field"><label for="title">Judul</label><input id="title" required maxlength="120"></div>
+    <div class="row"><div class="field"><label for="price">Harga</label><input id="price" maxlength="40"></div><div class="field"><label for="category">Kategori</label><input id="category" maxlength="40"></div></div>
+    <div class="field"><label for="description">Deskripsi</label><textarea id="description" maxlength="2000"></textarea></div>
+    <div class="row"><div class="field"><label for="linkType">Jenis tombol</label><select id="linkType"><option value="lynk">Lynk</option><option value="canva">Template Canva</option><option value="wa">WhatsApp</option><option value="ig">Instagram</option><option value="other">Link lain</option></select></div><div class="field"><label for="link">Link atau nomor</label><input id="link"></div></div>
+    <div class="bar"><button class="btn ghost danger" id="deleteBtn" type="button">Hapus</button><button class="btn ghost" id="cancelBtn" type="button">Batal</button><button class="btn" type="submit">Simpan</button></div>
+  </form></dialog>
+  <dialog id="settings" class="admin"><form class="form" id="settingsForm">
+    <h2>Tampilan toko</h2><div class="field"><label for="shopName">Nama toko</label><input id="shopName" maxlength="60"></div><div class="field"><label for="tagline">Tagline</label><input id="tagline" maxlength="120"></div><div class="field"><label for="shopBio">Tentang toko</label><textarea id="shopBio" maxlength="400"></textarea></div>
+    <div class="row"><div class="field"><label for="shopWa">WhatsApp</label><input id="shopWa"></div><div class="field"><label for="shopIg">Instagram</label><input id="shopIg"></div></div><div class="field"><label for="shopLynk">Link Lynk</label><input id="shopLynk"></div>
+    <div class="bar"><button class="btn ghost" id="settingsClose" type="button">Tutup</button><button class="btn" type="submit">Simpan</button></div>
+  </form></dialog>
+  <div class="admin-bar hide" id="adminBar"><button class="btn" id="addBtn" type="button">＋ Tambah desain</button><button class="btn ghost" id="settingsBtn" type="button">Tampilan</button><button class="btn ghost" id="resetBtn" type="button">Reset</button></div>
+  <script>
+    const defaults={shop:{name:"Dear Frame",tagline:"Creative design & digital goods",bio:"Template, poster, dan aset visual buatan sendiri.",wa:"082158860528",ig:"",lynk:""},items:[
+      {id:"1",title:"Template Feed Instagram Soft Pastel",price:"Rp 45.000",category:"Template Canva",description:"Paket 12 template feed Instagram dengan warna pastel lembut.",linkType:"canva",link:"https://www.canva.com",seed:3,w:600,h:800},
+      {id:"2",title:"Poster Aesthetic Daun dan Garis",price:"Rp 25.000",category:"Poster",description:"Poster ilustrasi daun dengan garis tipis.",linkType:"lynk",link:"https://lynk.id",seed:11,w:600,h:900},
+      {id:"3",title:"Stiker Digital Bunga Kering",price:"Rp 18.000",category:"Stiker",description:"40 stiker PNG transparan bertema bunga kering.",linkType:"lynk",link:"",seed:6,w:600,h:600},
+      {id:"4",title:"Cover Highlight IG Pastel",price:"Rp 20.000",category:"Template Canva",description:"Set 30 ikon cover highlight dengan palet pastel.",linkType:"wa",link:"082158860528",seed:14,w:600,h:700},
+      {id:"5",title:"Kartu Ucapan Terima Kasih",price:"Rp 15.000",category:"Cetak",description:"Kartu ucapan untuk pesanan.",linkType:"other",link:"",seed:9,w:600,h:780},
+      {id:"6",title:"Wallpaper HP Langit Sore",price:"Gratis",category:"Wallpaper",description:"Wallpaper gradasi langit sore.",linkType:"other",link:"",seed:22,w:600,h:1000},
+      {id:"7",title:"Pola Kemasan Handmade",price:"Rp 60.000",category:"Cetak",description:"Pola seamless untuk kertas pembungkus.",linkType:"lynk",link:"",seed:17,w:600,h:640},
+      {id:"8",title:"Paket Logo Minimalis",price:"Rp 150.000",category:"Logo",description:"Desain logo custom dengan dua kali revisi.",linkType:"wa",link:"",seed:30,w:600,h:850}
+    ]};
+    let state,editing=false,category="",query="",editingId=null;
+    try{state=JSON.parse(localStorage.getItem("dear-frame-site"))||structuredClone(defaults)}catch(e){state=structuredClone(defaults)}
+    function save(){localStorage.setItem("dear-frame-site",JSON.stringify(state))}
+    function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function art(seed,w,h){const colors=["#e8c8be","#c5b4d8","#a8c3b2","#efb8c8"],base=colors[seed%colors.length];const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${base}"/><circle cx="${w*.65}" cy="${h*.32}" r="${w*.22}" fill="#fff" opacity=".65"/><rect x="${w*.13}" y="${h*.67}" width="${w*.74}" height="${h*.12}" rx="20" fill="#4a100e" opacity=".86"/><rect x="${w*.13}" y="${h*.82}" width="${w*.45}" height="${h*.035}" rx="10" fill="#4a100e" opacity=".45"/></svg>`;return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+    function waUrl(v,text=""){v=(v||"").trim();if(!v)return "";if(/^[+\d]/.test(v)){let n=v.replace(/\D/g,"");if(n[0]=="0")n="62"+n.slice(1);return "https://wa.me/"+n+(text?"?text="+encodeURIComponent(text):"")}return /^https?:\/\//.test(v)?v:""}
+    function url(v){v=(v||"").trim();if(!v)return "";if(!/^https?:\/\//.test(v))v="https://"+v;try{return new URL(v).href}catch(e){return ""}}
+    function linkFor(i){if(i.linkType=="wa")return waUrl(i.link,`Halo, aku tertarik dengan "${i.title}"`);return url(i.link)}
+    function el(id){return document.getElementById(id)}
+    function render(){
+      el("brand").textContent=state.shop.name;document.title=state.shop.name;
+      const cats=[...new Set(state.items.map(i=>i.category).filter(Boolean))];
+      el("main").innerHTML=`<section class="wrap"><div class="hero"><div class="hero-copy"><div class="eyebrow">Katalog desain</div><h1>${esc(state.shop.name)}</h1><p class="tagline">${esc(state.shop.tagline)}</p><p class="bio">${esc(state.shop.bio)}</p></div></div></section><div class="wrap"><div class="chips"><button class="chip ${category?"":"active"}" data-category="">Semua</button>${cats.map(c=>`<button class="chip ${category===c?"active":""}" data-category="${esc(c)}">${esc(c)}</button>`).join("")}</div></div><div class="wrap"><div class="grid" id="grid"></div></div>`;
+      const list=state.items.filter(i=>(!category||i.category===category)&&(!query||(`${i.title} ${i.description} ${i.category}`).toLowerCase().includes(query)));
+      el("grid").innerHTML=list.length?list.map(i=>`<article class="card"><button data-open="${esc(i.id)}" aria-label="Lihat ${esc(i.title)}"><span class="thumb"><img src="${i.image||art(i.seed,i.w||600,i.h||800)}" alt="${esc(i.title)}" loading="lazy"></span><span class="cap"><span class="title">${esc(i.title)}</span><span class="price">${esc(i.price)}</span></span></button></article>`).join(""):'<div class="empty">Belum ada desain yang cocok.</div>';
+      document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{category=b.dataset.category;render()});
+      document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openViewer(b.dataset.open));
+      el("footer").textContent=`© ${new Date().getFullYear()} ${state.shop.name}`;
+    }
+    function openViewer(id){const i=state.items.find(x=>x.id===id);if(!i)return;const link=linkFor(i);el("viewerContent").innerHTML=`<div class="v-photo"><img src="${i.image||art(i.seed,i.w||600,i.h||800)}" alt="${esc(i.title)}"></div><div class="v-info"><div>${esc(i.category)}</div><h2>${esc(i.title)}</h2>${i.price?`<div class="v-price">${esc(i.price)}</div>`:""}<div class="v-desc">${esc(i.description)}</div><div class="actions">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${i.linkType=="wa"?"Chat via WhatsApp":i.linkType=="canva"?"Buka template Canva":"Lihat detail"}</a>`:""}${editing?'<button class="btn ghost" id="editCurrent">Edit desain</button>':""}</div></div>`;if(editing)el("editCurrent").onclick=()=>{el("viewer").close();openEditor(id)};el("viewer").showModal()}
+    function openEditor(id){editingId=id||null;const i=id?state.items.find(x=>x.id===id):{title:"",price:"",category:"",description:"",linkType:"lynk",link:"",seed:Math.floor(Math.random()*30),w:600,h:800};el("editorTitle").textContent=id?"Edit desain":"Tambah desain";el("preview").src=i.image||art(i.seed,i.w,i.h);el("preview").removeAttribute("data-image");el("title").value=i.title||"";el("price").value=i.price||"";el("category").value=i.category||"";el("description").value=i.description||"";el("linkType").value=i.linkType||"lynk";el("link").value=i.link||"";el("deleteBtn").style.display=id?"inline-flex":"none";el("editor").showModal()}
+    el("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{el("preview").src=r.result;el("preview").dataset.image=r.result};r.readAsDataURL(f)};
+    el("itemForm").onsubmit=e=>{e.preventDefault();const p=el("preview"),data={id:editingId||String(Date.now()),title:el("title").value.trim(),price:el("price").value.trim(),category:el("category").value.trim(),description:el("description").value.trim(),linkType:el("linkType").value,link:el("link").value.trim(),image:p.dataset.image||"",seed:Math.floor(Math.random()*30),w:600,h:800};if(editingId){const n=state.items.findIndex(x=>x.id===editingId);state.items[n]={...state.items[n],...data,image:data.image||state.items[n].image||""}}else state.items.unshift(data);save();el("editor").close();render()};
+    el("deleteBtn").onclick=()=>{if(!editingId||!confirm("Hapus desain ini?"))return;state.items=state.items.filter(x=>x.id!==editingId);save();el("editor").close();render()};
+    el("cancelBtn").onclick=()=>el("editor").close();el("viewerClose").onclick=()=>el("viewer").close();
+    el("search").oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+    el("editToggle").onclick=()=>{editing=!editing;el("adminBar").classList.toggle("hide",!editing);el("editToggle").textContent=editing?"Selesai":"Edit";render()};
+    el("addBtn").onclick=()=>openEditor();
+    el("settingsBtn").onclick=()=>{el("shopName").value=state.shop.name;el("tagline").value=state.shop.tagline;el("shopBio").value=state.shop.bio;el("shopWa").value=state.shop.wa||"";el("shopIg").value=state.shop.ig||"";el("shopLynk").value=state.shop.lynk||"";el("settings").showModal()};
+    el("settingsClose").onclick=()=>el("settings").close();
+    el("settingsForm").onsubmit=e=>{e.preventDefault();state.shop={name:el("shopName").value.trim(),tagline:el("tagline").value.trim(),bio:el("shopBio").value.trim(),wa:el("shopWa").value.trim(),ig:el("shopIg").value.trim(),lynk:el("shopLynk").value.trim()};save();el("settings").close();render()};
+    el("resetBtn").onclick=()=>{if(confirm("Kembalikan website ke desain awal?")){state=structuredClone(defaults);save();render()}};
+    render();
+  </script>
+</body>
+</html>
